@@ -1,6 +1,6 @@
 # TenderLumina: Public Bidding Tracker
 
-**Developer:** Emmanuel Babor (BSIT-3A) · **Users:** Bids committee, Bidder
+**Developer:** Emmanuel Babor (BSIT-3A) · **Users:** Bids committee, Bidder  
 **Final pull request deadline:** Friday, December 4
 
 ---
@@ -23,7 +23,7 @@ To develop a bidding tracker that lists open projects and ranks submitted bids.
 - Key feature: after the deadline, bids are ranked from lowest, and any bid above the approved budget is marked non-compliant
 - Search or filter on the main list, with pagination once records pass 20
 
-**Main CRUD resources (minimum):** Projects for bid, Bidders, Bids
+**Main CRUD resources (minimum):** Projects for bid, Bidders, Bids  
 **Key feature beyond CRUD:** After the deadline, bids are ranked from lowest, and any bid above the approved budget is marked non-compliant
 
 ## Who can do what
