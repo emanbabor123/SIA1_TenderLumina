@@ -1,0 +1,43 @@
+BASE: http://localhost/it304-3a-babor-emmanuel/api/
+
+health.php             GET     tanan        -> 200 {api:ok, db:ok}
+login.php              POST    tanan        {username, password} -> 200 user | 401 sayop login | 422 empty
+login.php              GET     naka-login   -> 200 user | 401 wala naka-login
+login.php              DELETE  tanan        -> 200 logout
+users.php              POST    tanan        {username, password, full_name, company} -> 201 | 409 gamit na | 422
+users.php              GET     admin        -> 200 listahan | 401 | 403
+tenders.php            GET     tanan        ?id= ?status= -> 200 | 404 wala nakit-an | 422 sayop ang id o status
+tenders.php            POST    admin        {reference_no, title, description, budget, deadline, status} -> 201 | 401 | 403 | 409 duplicate | 422
+tenders.php?id=N       PUT     admin        {action:"update", title, description, budget, deadline} -> 200 | 404 | 409 dili draft | 422
+tenders.php?id=N       PUT     admin        {action:"publish"} -> 200 | 404 | 409
+tenders.php?id=N       PUT     admin        {action:"close"} -> 200 | 404 | 409 dili open
+tenders.php?id=N       PUT     admin        {action:"cancel"} -> 200 | 404 | 409
+tenders.php?id=N       PUT     admin        {action:"award", bid_id} -> 200 | 404 | 409 | 422
+bids.php               GET     naka-login   ?id= ?tender_id= -> 200 | 401 | 404 wala nakit-an | 422 sayop ang id
+bids.php               POST    bidder       {tender_id, amount, proposal} -> 201 | 401 | 403 | 404 | 409 | 422
+bids.php?id=N          PUT     bidder       {action:"revise", amount, proposal} -> 200 | 403 | 404 | 409 | 422
+bids.php?id=N          PUT     bidder       {action:"withdraw"} -> 200 | 403 | 404 | 409
+
+STATUS CODES
+200 OK
+201 Nahimo na
+401 Wala naka-login
+403 Dili allowed ang role o dili imo
+404 Wala nakit-an (ang id wala sa database)
+405 Sayop nga method
+409 Nabuak ang rule
+422 Sayop ang input (pananglitan id=abc)
+
+RULES (naa sa _rules.php)
+1 Login ug roles
+2 Lifecycle sa tender
+3 Open tender ra ang makadawat og bid
+4 Walay bid human sa deadline (server time)
+5 Amount > 0 ug dili molapas sa budget
+6 Usa ka active bid kada bidder kada tender
+7 Bidder maka-revise o maka-withdraw sa iyang bid ra
+8 Award sa closed tender ra, usa ang winner, ma-reject ang uban
+
+LOGINS
+admin / admin@123
+bidder01, bidder02, bidder03 / bidder@123

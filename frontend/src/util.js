@@ -1,0 +1,6 @@
+export const peso = (n) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(Number(n))
+const dt = (s) => new Date(String(s).replace(' ', 'T'))
+export const when = (s) => dt(s).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' })
+export const day = (s) => dt(s).toLocaleDateString('en-PH', { dateStyle: 'medium' })
+export const passed = (s) => dt(s) <= new Date()
+export const toInput = (s) => String(s).slice(0, 16).replace(' ', 'T')
